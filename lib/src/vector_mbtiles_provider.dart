@@ -44,4 +44,10 @@ class VectorMBTilesProvider extends VectorTileProvider {
           message: 'out of range', retryable: Retryable.none, statusCode: 400);
     }
   }
+
+  @override
+  TileOffset get tileOffset => TileOffset.DEFAULT;
+
+  @override
+  TileProviderType get type => TileProviderType.vector;
 }

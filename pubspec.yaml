@@ -4,15 +4,15 @@ version: 0.0.5
 repository: https://github.com/psytwo1/vector_mbtiles.git
 
 environment:
-  sdk: ">=3.4.0"
-  flutter: ">=3.22.0"
+  sdk: ">=3.6.0-0 <4.0.0"
+  flutter: ">=3.32.0"
 
 dependencies:
   flutter:
     sdk: flutter
   path: ^1.9.0
   sqflite: ^2.3.3+1
-  vector_map_tiles: ^7.3.0
+  vector_map_tiles: ^10.0.0-beta.2
 
 dev_dependencies:
   pedantic_mono: ^1.27.0

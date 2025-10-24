@@ -3,9 +3,9 @@ import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:vector_map_tiles/vector_map_tiles.dart';
 import 'package:vector_mbtiles/vector_mbtiles.dart';
-import 'package:vector_tile_renderer/vector_tile_renderer.dart';
 import 'package:vector_tile_renderer/vector_tile_renderer.dart'
     as vector_tile_renderer;
+import 'package:vector_tile_renderer/vector_tile_renderer.dart';
 
 import 'osm_bright_ja_style.dart';
 
@@ -79,13 +79,14 @@ class _MyHomePageState extends State<MyHomePage> {
           child: FlutterMap(
               mapController: _mapController,
               options: MapOptions(
-                center: LatLng(35.68132332775388, 139.76712479771956),
-                zoom: 15,
+                initialCenter: LatLng(35.68132332775388, 139.76712479771956),
+                initialZoom: 15,
                 maxZoom: 18,
                 // plugins: [VectorMapTilesPlugin()],
               ),
               children: [
                 VectorTileLayer(
+                  tileOffset: TileOffset.DEFAULT,
                   key: const Key('VectorTileLayerWidget'),
                   theme: _mapTheme(context),
                   tileProviders: TileProviders(
@@ -97,14 +98,12 @@ class _MyHomePageState extends State<MyHomePage> {
 }
 
 VectorTileProvider _cachingTileProvider(String mbtilesPath) {
-  return MemoryCacheVectorTileProvider(
-      delegate: VectorMBTilesProvider(
-          mbtilesPath: mbtilesPath,
-          // this is the maximum zoom of the provider, not the
-          // maximum of the map. vector tiles are rendered
-          // to larger sizes to support higher zoom levels
-          maximumZoom: 14),
-      maxSizeBytes: 1024 * 1024 * 2);
+  return VectorMBTilesProvider(
+      mbtilesPath: mbtilesPath,
+      // this is the maximum zoom of the provider, not the
+      // maximum of the map. vector tiles are rendered
+      // to larger sizes to support higher zoom levels
+      maximumZoom: 14);
 }
 
 _mapTheme(BuildContext context) {
